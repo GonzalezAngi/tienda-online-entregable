@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap"rel="stylesheet"/>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <title>Tienda Online</title>
+  </head>
+  
+  <body>
+    <!-- Menú de navegación -->
+    <nav>
+      <img src="./icons/icon_menu.svg" alt="menu" class="menu" />
+
+      <!-- Menú izquierdo Desktop -->
+      <div class="navbar-left">
+        <img src="./logos/logo_yard_sale.svg" alt="logo" class="logo" />
+        <ul>
+          <li>
+            <a href="#">Todo</a>
+          </li>
+          <li>
+            <a href="#">Ropa</a>
+          </li>
+          <li>
+            <a href="#">Electrodomésticos</a>
+          </li>
+          <li>
+            <a href="#">Muebles</a>
+          </li>
+          <li>
+            <a href="#">Juguetes</a>
+          </li>
+          <li>
+            <a href="#">Otros</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Email/Cart Desktop -->
+      <div class="navbar-right">
+        <ul>
+          <li class="navbar-email">uceva@example.com</li>
+          <li class="navbar-shopping-cart">
+          <img src="./icons/icon_shopping_cart.svg" alt="shopping cart" />
+            <div>2</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sub Menú Email Desktop -->
+      <div class="desktop-menu inactive">
+        <ul>
+          <li>
+            <a href="#" class="title">Mis ordenes</a>
+          </li>
+
+          <li>
+            <a href="#">Mi cuenta</a>
+          </li>
+
+          <li>
+            <a href="#">Cerrar sesión</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Menú Mobile -->
+      <div class="mobile-menu inactive">
+        <ul>
+          <li>
+            <a href="#">CATEGORIAS</a>
+          </li>
+          <li>
+            <a href="#">Todo</a>
+          </li>
+          <li>
+            <a href="#">Ropa</a>
+          </li>
+          <li>
+            <a href="#">Electrodomésticos</a>
+          </li>
+          <li>
+            <a href="#">Muebles</a>
+          </li>
+          <li>
+            <a href="#">Juguetes</a>
+          </li>
+          <li>
+            <a href="#">Otros</a>
+          </li>
+        </ul>
+
+        <ul>
+          <li>
+            <a href="#">Mis ordenes</a>
+          </li>
+          <li>
+            <a href="#">Mi cuenta</a>
+          </li>
+        </ul>
+
+        <ul>
+          <li>
+            <a href="#" class="email">uceva@example.com</a>
+          </li>
+          <li>
+            <a href="#" class="sign-out">Cerrar sesión</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Carrito de Compras 
+    <aside id="shoppingCartContainer" class="inactive">
+      <div class="title-container">
+        <img src="./icons/flechita.svg" alt="arrow" />
+        <p class="title">My order</p>
+      </div>
+
+      <div class="my-order-content">
+        <div class="shopping-cart">
+          <figure>
+            <img
+              src="https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              alt="bike"
+            />
+          </figure>
+          <p>Bike</p>
+          <p>$30,00</p>
+          <img src="./icons/icon_close.png" alt="close" />
+        </div>
+
+        <div class="shopping-cart">
+          <figure>
+            <img
+              src="https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              alt="bike"
+            />
+          </figure>
+          <p>Bike</p>
+          <p>$30,00</p>
+          <img src="./icons/icon_close.png" alt="close" />
+        </div>
+
+        <div class="shopping-cart">
+          <figure>
+            <img
+              src="https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              alt="bike"
+            />
+          </figure>
+          <p>Bike</p>
+          <p>$30,00</p>
+          <img src="./icons/icon_close.png" alt="close" />
+        </div>
+
+        <div class="order">
+          <p>
+            <span>Total</span>
+          </p>
+          <p>$560.00</p>
+        </div>
+        <button class="primary-button">Checkout</button>
+      </div>
+    </aside>-->
+
+    <!-- Detalle Producto -->
+    <aside id="productDetail" class="inactive">
+      <div class="product-detail-close">
+        <img src="./icons/icon_close.png" alt="close" />
+      </div>
+      <img id="img-article" />
+      <div class="product-info">
+        <p id="price-article"></p>
+        <p id="name-article"></p>
+        <p id="descripcion-article"></p>
+        <button class="primary-button">
+          <img src="./icons/bt_add_to_cart.svg" alt="add to cart" />
+          Add to cart
+        </button>
+      </div>
+    </aside>
+
+    <!-- Lista Productos -->
+    <section class="main-container">
+      <div class="cards-container"></div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const productList = document.querySelector(".cards-container");
+  
+        // arreglo
+        const products = [
+          {
+            name: "Bicicleta",
+            price: "$120.000",
+            image: "./img/bicicleta.jpg", 
+            description: "Bicicleta de montaña todo terreno: Descubre la libertad de explorar con nuestra bicicleta todo terreno. Ligera, resistente y ágil, está lista para conquistar cualquier terreno. Con transmisión de 21 velocidades y neumáticos de gran agarre, es tu compañera perfecta para aventuras al aire libre."
+          },
+          {
+            name: "Pantalla",
+            price: "$500.000",
+            image: "img/pantalla (1).jpg", 
+            description: "Disfruta de imágenes vibrantes y claras en nuestra pantalla LED de 32 pulgadas. Con diseño delgado y múltiples opciones de conectividad, es perfecta para cualquier espacio."
+          },
+          {
+            name: "PC",
+            price: "$1.200.000",
+            image: "img/pc.jpg", 
+            description: "Potencia y portabilidad se unen en nuestro diseño de última generación. Con un procesador potente y una pantalla de alta resolución, este portátil ofrece un rendimiento excepcional en un formato compacto y ligero. Perfecto para trabajo y entretenimiento sobre la marcha."
+          },
+          {
+            name: "Mouse",
+            price: "$100.000",
+            image: "img/mouse.jpg", 
+            description: "Diseñado para adaptarse cómodamente a tu mano, este mouse ofrece un control preciso y suave en todas tus actividades. Con botones programables y un sensor de alta precisión, maximiza tu productividad y comodidad durante largas horas de uso."
+          },
+          {
+            name: "Sofá cama",
+            price: "$1.000.000",
+            image: "img/sofacama.jpg", 
+            description: "Combina la comodidad de un sofá con la versatilidad de una cama en un solo mueble. Ideal para espacios pequeños o áreas de estar multifuncionales, este sofá se transforma fácilmente en una cama acogedora para huéspedes durante la noche. Con estilo contemporáneo y materiales duraderos, ofrece tanto confort como practicidad en tu hogar."
+          },
+          {
+            name: "Disco duro",
+            price: "$200.000",
+            image: "img/discoduro.jpg", 
+            description: "Este disco duro es un dispositivo de almacenamiento que guarda datos de forma segura y confiable. Esencial para respaldar y acceder a archivos, fotos y videos. Ofrece amplia capacidad y conexión fácil a computadoras y dispositivos compatibles."
+          },
+          {
+            name: "Memoria Ram",
+            price: "$300.000",
+            image: "img/memoriaram.jpg", 
+            description: "La memoria RAM almacena datos temporalmente para acceder rápidamente a ellos. Es esencial para el rendimiento de una página web, ya que afecta la velocidad de carga y la capacidad de respuesta del sitio."
+          },
+          {
+            name: "Teclado",
+            price: "$150.000",
+            image: "img/teclado.jpg", 
+            description: "Teclado ergonómico y duradero con teclas suaves y silenciosas. Conexión USB universal para una fácil instalación y compatibilidad."
+          },
+          {
+            name: "Mousepad",
+            price: "$70.000",
+            image: "img/mousepad.jpg", 
+            description: "Superficie de tela suave y duradera para un deslizamiento preciso del ratón. Base de goma antideslizante para mantenerlo en su lugar durante el uso."
+          },
+          {
+            name: "USB",
+            price: "$150.000",
+            image: "img/usb.jpg", 
+            description: "Dispositivo de almacenamiento portátil y de alta capacidad que permite transferir datos entre diferentes dispositivos de manera rápida y sencilla."
+          },
+          {
+            name: "Mesa",
+            price: "$80.000",
+            image: "img/mesa.jpg", 
+            description: "Superficie plana y horizontalmente elevada, diseñada para colocar objetos, trabajar o comer cómodamente."
+          },
+          {
+            name: "Auriculares",
+            price: "$300.000",
+            image: "img/auriculares.jpg", 
+            description: "Los auriculares supraaurales son dispositivos de audio diseñados para colocarse sobre las orejas del usuario. Ofrecen una experiencia de escucha cómoda y envolvente, ya que cubren toda la oreja y proporcionan un aislamiento del ruido exterior. Estos auriculares son ideales para disfrutar de música, películas o juegos con una calidad de sonido nítida y una experiencia inmersiva. "
+          },
+        ];
+  
+        // Función para mostrar el detalle del producto
+        function showProductDetail(product) {
+          const productDetailContainer = document.getElementById("productDetail");
+          const img = document.getElementById("img-article");
+          const name = document.getElementById("name-article");
+          const description = document.getElementById("descripcion-article");
+          const price = document.getElementById("price-article");
+  
+          img.src = product.image;
+          name.textContent = product.name;
+          description.textContent = product.description;
+          price.textContent = product.price;
+  
+          productDetailContainer.classList.remove("inactive");
+        }
+  
+        // Función para crear y mostrar los productos
+        function renderProducts() {
+          products.forEach(product => {
+            const productCard = document.createElement("div");
+            //productCard.classList.add("product-card");
+  
+            const img = document.createElement("img");
+            img.src = product.image;
+            img.alt = product.name;
+            img.classList.add("product-image"); 
+  
+            const productInfo = document.createElement("div");
+            productInfo.classList.add("product-info");
+  
+            const price = document.createElement("p");
+            price.textContent = product.price;
+  
+            const productName = document.createElement("p");
+            productName.textContent = product.name;
+  
+            const addToCartButton = document.createElement("button");
+            addToCartButton.classList.add("primary-button", "add-to-cart-button");
+            addToCartButton.innerHTML = '<img src="./icons/bt_add_to_cart.svg" alt="add to cart" />';
+  
+            // Agrega evento clic para mostrar detalle del producto
+            productCard.addEventListener("click", () => {
+              showProductDetail(product);
+            });
+  
+            productInfo.appendChild(price);
+            productInfo.appendChild(productName);
+            productInfo.appendChild(addToCartButton);
+  
+            productCard.appendChild(img);
+            productCard.appendChild(productInfo);
+  
+            productList.appendChild(productCard);
+          });
+        }
+  
+        // Llama a la función para crear y mostrar los productos
+        renderProducts();
+  
+        // Cerrar detalle del producto al hacer clic en el botón de cerrar
+        const closeButton = document.querySelector(".product-detail-close img");
+        closeButton.addEventListener("click", function() {
+          document.getElementById("productDetail").classList.add("inactive");
+        });
+      });
+    </script>
+  </body>
+</html>
